@@ -2,8 +2,16 @@
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
-  modules: ["@nuxt/ui", "@nuxtjs/google-fonts", "@nuxt/content", "nuxt-studio"],
+  modules: ["@nuxt/ui", "@nuxtjs/google-fonts", "@nuxt/content", "nuxt-studio", "@nuxt/scripts"],
   css: ["~/assets/css/main.css"],
+
+  scripts: {
+    registry: {
+      googleTagManager: {
+        trigger: "onNuxtReady",
+      },
+    },
+  },
 
   // Явне прокидання змінних для обходу бага модуля
   runtimeConfig: {
