@@ -171,6 +171,7 @@ const state = reactive({
 
 const toast = useToast();
 const selectedService = useSelectedService();
+const { proxy: gtm } = useScriptGoogleTagManager();
 const isSubmitting = ref(false);
 
 watch(
@@ -192,6 +193,12 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
     await $fetch("/api/contact", {
       method: "POST",
       body: event.data,
+    });
+
+    gtm.dataLayer.push({
+      event: "generate_lead",
+      form_name: "contact_form",
+      service: event.data.service,
     });
 
     toast.add({
